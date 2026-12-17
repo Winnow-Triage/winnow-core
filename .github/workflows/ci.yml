@@ -403,7 +403,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     needs: [test-dotnet, test-ui, drift-detection, e2e, security]
-    if: github.ref == 'refs/heads/main'
+    if: false # Disabled: backend is offline
     strategy:
       fail-fast: false
       matrix:
@@ -477,7 +477,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     needs: build-and-push
-    if: github.ref == 'refs/heads/main'
+    if: false # Disabled: backend is offline
 
     steps:
       - name: Trigger Pipeline
